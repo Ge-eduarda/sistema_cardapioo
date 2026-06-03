@@ -1,0 +1,362 @@
+/* ============================================
+   NAVEGAÇÃO — Mobile: barra inferior flutuante / Desktop: sidebar
+   ============================================ */
+/* Mobile: barra inferior fixa e centralizada */
+.app-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px));
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+#logo_nav {
+  display: none;
+}
+
+#nav_link {
+  display: flex;
+  width: 100%;
+  justify-content: space-around;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 6px 8px;
+  min-height: calc(var(--nav-bottom-height) - 8px);
+  gap: 2px;
+}
+
+nav .pages_link {
+  list-style: none;
+  flex: 1;
+  margin: 0;
+  max-width: 52px;
+}
+
+nav .pages_link a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 6px 4px;
+  text-decoration: none;
+  color: var(--cinza-texto);
+  border-radius: 12px;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+nav .pages_link a span {
+  display: none;
+}
+
+nav .pages_link a i {
+  font-size: 1.2rem;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+/* Indicador ativo animado */
+nav .pages_link a::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--cor-principal),
+    var(--cor-principal-destaque)
+  );
+  transform: translateX(-50%);
+  opacity: 0;
+  transition:
+    width 0.3s cubic-bezier(0.34, 1.2, 0.64, 1),
+    opacity 0.25s ease;
+}
+
+nav .pages_link a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  opacity: 0;
+  background: radial-gradient(
+    circle at center 30%,
+    rgba(243, 138, 0, 0.15) 0%,
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+nav .pages_link a:hover {
+  color: var(--cor-principal);
+  background: rgba(243, 138, 0, 0.06);
+}
+
+nav .pages_link a:active {
+  transform: scale(0.92);
+}
+
+nav .nav_link_active,
+nav a.nav_link_active {
+  color: var(--cor-principal) !important;
+  background: var(--laranja-claro) !important;
+  box-shadow:
+    0 0 0 1px rgba(243, 138, 0, 0.1),
+    0 4px 12px rgba(243, 138, 0, 0.15);
+  font-weight: 600;
+}
+
+nav .nav_link_active::before,
+nav a.nav_link_active::before {
+  width: 18px;
+  opacity: 1;
+}
+
+nav .nav_link_active::after,
+nav a.nav_link_active::after {
+  opacity: 1;
+}
+
+nav .nav_link_active i,
+nav a.nav_link_active i {
+  color: var(--cor-principal) !important;
+  transform: scale(1.08);
+  filter: drop-shadow(0 2px 4px rgba(243, 138, 0, 0.3));
+}
+
+nav .pages_link--sair a {
+  color: var(--cinza-texto);
+}
+
+nav .pages_link--sair a:hover {
+  color: var(--vermelho-excluir);
+  background: var(--vermelho-claro);
+}
+
+nav .pages_link--sair a:hover i {
+  color: var(--vermelho-excluir);
+  filter: none;
+  transform: none;
+}
+
+nav .pages_link--sair.nav_link_active a,
+nav .pages_link--sair a.nav_link_active {
+  background: var(--vermelho-claro) !important;
+  color: var(--vermelho-excluir) !important;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.12);
+}
+
+/* Espaço para barra flutuante */
+body.has-app-nav {
+  padding-top: 0;
+  padding-bottom: calc(
+    var(--nav-bottom-height) + env(safe-area-inset-bottom, 0px) + 20px
+  );
+}
+
+/* Quando a nav estiver presente (fixa no mobile), evitar sobreposição do main */
+.app-nav + main {
+  padding-bottom: calc(
+    var(--nav-bottom-height) + env(safe-area-inset-bottom, 0px) + 12px
+  );
+}
+
+/* ============================================
+   DESKTOP — Sidebar compacta (≥1024px)
+   ============================================ */
+@media (min-width: 1024px) {
+  /* Reseta padding mobile — o main já é flex: 1 no row layout */
+  .app-nav + main {
+    padding-bottom: 0;
+  }
+
+  body.has-app-nav {
+    flex-direction: row;
+    padding-bottom: 0;
+  }
+
+  .app-nav {
+    position: static;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    max-width: none;
+    width: 15%;
+    min-height: 100vh;
+    height: auto;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 14px;
+    border-radius: 0;
+    background: var(--cor-superficie);
+    backdrop-filter: none;
+    border: none;
+    border-right: 1px solid var(--cor-bordas);
+    box-shadow: none;
+    overflow-y: auto;
+  }
+
+  #logo_nav {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--cor-texto-forte);
+    margin: 0 0 24px;
+    padding: 0;
+    white-space: nowrap;
+  }
+
+  #logo_nav span {
+    color: var(--cor-principal);
+  }
+
+  #nav_link {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 0;
+    min-height: auto;
+    gap: 2px;
+    flex: 1;
+  }
+
+  nav .pages_link {
+    flex: none;
+    max-width: none;
+  }
+
+  nav .pages_link a {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    color: var(--cor-texto);
+  }
+
+  nav .pages_link a::before,
+  nav .pages_link a::after {
+    display: none;
+  }
+
+  nav .pages_link a span {
+    display: inline;
+  }
+
+  nav .pages_link a i {
+    font-size: 1.05rem;
+    width: 22px;
+    filter: none;
+    transform: none;
+    flex-shrink: 0;
+  }
+
+  nav .pages_link a:hover i {
+    transform: none;
+  }
+
+  nav .nav_link_active,
+  nav a.nav_link_active {
+    background: var(--laranja-claro) !important;
+    color: var(--cor-principal) !important;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--cor-principal);
+  }
+
+  nav .nav_link_active i,
+  nav a.nav_link_active i {
+    transform: none;
+    filter: none;
+  }
+
+  nav .pages_link--sair {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--cor-bordas);
+  }
+
+  nav .pages_link--sair a {
+    color: var(--vermelho-excluir);
+  }
+
+  nav .pages_link--sair a i {
+    color: var(--vermelho-excluir);
+  }
+
+  body.has-app-nav main {
+    padding: 20px;
+    height: 100vh;
+    overflow-y: auto;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --nav-sidebar-width: 240px;
+  }
+
+  .app-nav {
+    padding: 28px 16px;
+  }
+
+  #logo_nav {
+    font-size: 1.45rem;
+    margin-bottom: 28px;
+  }
+
+  nav .pages_link a {
+    min-height: 46px;
+    padding: 11px 14px;
+    font-size: 0.95rem;
+    gap: 13px;
+  }
+
+  nav .pages_link a i {
+    font-size: 1.1rem;
+    width: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav .pages_link a,
+  nav .pages_link a i,
+  nav .pages_link a::before,
+  nav .pages_link a::after {
+    transition: none;
+  }
+}

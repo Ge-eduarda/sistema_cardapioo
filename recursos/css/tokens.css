@@ -1,0 +1,62 @@
+/* Design tokens — sistema de cardápio */
+:root {
+  --cor-principal: #f38a00;
+  --cor-principal-destaque: #cc6a00;
+  --cor-principal-claro: #ffb347;
+  --cor-fundo: #f4f6fb;
+  --cor-superficie: #ffffff;
+  --cor-texto: #4b5563;
+  --cor-texto-forte: #1f2937;
+  --cor-bordas: #e5e7eb;
+  --cor-tempo: #81d4fa;
+  --cor-cinza-hover: #f3f4f6;
+  --cor-branca: #fff;
+  --cor-titles: #6b7280;
+  --laranja: #f28705;
+  --laranja-claro: #fff4e6;
+  --verde: #22c55e;
+  --cinza-texto: #6b7280;
+  --cinza-claro: #f3f4f6;
+  --branco: #ffffff;
+  --borda: #e5e7eb;
+  --azul-titulo: #6366f1;
+  --vermelho-excluir: #ef4444;
+  --vermelho-claro: #fee2e2;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+
+  --nav-bottom-height: 64px;
+  --nav-sidebar-width: 250px;
+  --transition-fast: 0.2s ease;
+  --transition-nav: 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --font-sans:
+    "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Poppins", var(--font-sans);
+
+  --touch-min: 40px;
+  --btn-icon-size: 38px;
+  --content-max: 1600px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root.auto-theme {
+    --cor-fundo: #0f1419;
+    --cor-superficie: #1a2332;
+    --cor-texto: #9ca3af;
+    --cor-texto-forte: #f3f4f6;
+    --cor-bordas: #2d3748;
+    --cor-cinza-hover: #243044;
+    --cor-branca: #1a2332;
+    --branco: #1a2332;
+    --cinza-claro: #243044;
+    --borda: #2d3748;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+}

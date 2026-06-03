@@ -1,0 +1,225 @@
+/* Utilitários globais — responsividade e componentes compartilhados */
+
+img,
+video,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button:not(:disabled),
+[role="button"] {
+  cursor: pointer;
+}
+
+.table-responsive {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+}
+
+.u-loading,
+.u-empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--cinza-texto);
+  font-size: 0.9rem;
+}
+
+/* Headers — alinhados à esquerda (global-ui.css define tamanho/cor) */
+header h2,
+#header_funcionarios h2,
+#header_cardapio h2,
+#header_financeiro h2,
+#header_perfil h2,
+#header_pedidos h2 {
+  text-align: left;
+  margin: 0;
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: var(--cinza-texto);
+  margin-top: 4px;
+}
+
+/* Cards */
+.card_pedido,
+.card_f,
+.card_produto,
+.perfil-card,
+.bloco_secao {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.card_pedido:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+select,
+textarea {
+  min-height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--cor-bordas);
+  padding: 0.45rem 0.7rem;
+  font-size: 0.95rem;
+  max-width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--cor-principal);
+  box-shadow: 0 0 0 2px rgba(243, 138, 0, 0.12);
+}
+
+/* Layout responsivo — grids e seções */
+@media (max-width: 768px) {
+  #card_funcionarios_container {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #sessao_acoes {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .busca_container {
+    width: 100% !important;
+  }
+
+  .grid_funcionarios,
+  .grid_produtos,
+  #container_cards_pedidos,
+  .organiza_financeiro {
+    grid-template-columns: 1fr !important;
+    gap: 14px;
+  }
+
+  .modal_card_financeiro,
+  .caixa_modal,
+  .modal_content {
+    width: min(95vw, 100%);
+    padding: 1.15rem;
+    margin: 10px auto;
+  }
+
+  .card_funcionario_item {
+    width: 100% !important;
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  header h2,
+  #header_funcionarios h2,
+  #header_cardapio h2,
+  #header_financeiro h2,
+  #header_perfil h2,
+  #header_pedidos h2 {
+    text-align: left;
+  }
+
+  header,
+  #header_pedidos,
+  #header_financeiro,
+  #header_funcionarios,
+  #header_cardapio,
+  #header_perfil {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+  }
+
+  .modal_card_financeiro,
+  .caixa_modal,
+  .modal_content {
+    width: 90%;
+    max-width: 500px;
+    padding: 1.75rem;
+    margin: auto;
+  }
+
+  #card_funcionarios_container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .card_f {
+    flex: 1 1 calc(50% - 8px);
+  }
+
+  #sessao_acoes {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .busca_container {
+    flex: 1;
+    min-width: 200px;
+    width: auto;
+  }
+
+  .grid_funcionarios {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  .grid_produtos {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+
+  #container_cards_pedidos {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+  }
+
+  .topo_resumo {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .item_registro_financeiro,
+  .card_pedido_balcao {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card_f {
+    flex: 1 1 0;
+  }
+
+  .card_resumo {
+    flex: 1 1 0;
+  }
+
+  .grid_funcionarios {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+
+  #container_cards_pedidos {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}

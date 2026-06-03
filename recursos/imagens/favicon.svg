@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="80" fill="#f38a00"/>
+  <circle cx="256" cy="256" r="160" fill="#fff"/>
+  <!-- Cardápio aberto -->
+  <rect x="176" y="146" width="160" height="220" rx="8" fill="#f38a00"/>
+  <!-- Páginas -->
+  <rect x="184" y="154" width="72" height="204" rx="4" fill="#fff" opacity="0.9"/>
+  <rect x="260" y="154" width="68" height="204" rx="4" fill="#fff"/>
+  <!-- Linhas do menu esquerdo -->
+  <line x1="196" y1="185" x2="244" y2="185" stroke="#f38a00" stroke-width="6" stroke-linecap="round"/>
+  <line x1="196" y1="210" x2="240" y2="210" stroke="#f38a00" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="196" y1="232" x2="236" y2="232" stroke="#f38a00" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="196" y1="254" x2="242" y2="254" stroke="#f38a00" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <!-- Linhas do menu direito -->
+  <line x1="272" y1="185" x2="316" y2="185" stroke="#f38a00" stroke-width="6" stroke-linecap="round"/>
+  <line x1="272" y1="210" x2="312" y2="210" stroke="#f38a00" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="272" y1="232" x2="308" y2="232" stroke="#f38a00" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="272" y1="254" x2="314" y2="254" stroke="#f38a00" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <!-- Dobras/lombada -->
+  <line x1="256" y1="154" x2="256" y2="358" stroke="#e07800" stroke-width="2" opacity="0.3"/>
+</svg>

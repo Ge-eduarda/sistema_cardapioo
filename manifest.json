@@ -1,0 +1,60 @@
+{
+  "name": "Sistema de Gerenciamento",
+  "short_name": "Cardápio",
+  "description": "Sistema de gerenciamento de cardápio, pedidos e funcionários",
+  "id": "./",
+  "start_url": "./index.php",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#f38a00",
+  "background_color": "#f4f6fb",
+  "categories": ["business", "food"],
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./recursos/imagens/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./recursos/imagens/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./recursos/imagens/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Pedidos",
+      "short_name": "Pedidos",
+      "url": "./publico/painel/pedidos.php",
+      "icons": [
+        {
+          "src": "./recursos/imagens/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Cardápio",
+      "short_name": "Cardápio",
+      "url": "./publico/painel/cardapio.php",
+      "icons": [
+        {
+          "src": "./recursos/imagens/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
